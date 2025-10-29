@@ -81,22 +81,22 @@ class IRC5_2015(object):
         return design_life
 
     def cl_104_3_1_carriageway_width(carriageway_width):
-    # Clause 104.3.1 - Minimum carriageway width: 4.25 m (1-lane), 7.5 m (2-lane), +3.5 m per extra lane.
+    # Clause 104.3.1 - Minimum carriageway width: 4250 mm (1-lane), 7500 mm (2-lane), +3500 mm per extra lane.
     
-    traffic_lanes = 0
-    if carriageway_width >= KEY_MIN_SINGLE_LANE:
-        traffic_lanes = 1
-        if carriageway_width >= KEY_MIN_DOUBLE_LANE:
-            traffic_lanes = 2
-            remaining = carriageway_width - KEY_MIN_DOUBLE_LANE
-            while remaining >= KEY_ADDITIONAL_LANE:
-                traffic_lanes += 1
-                remaining -= KEY_ADDITIONAL_LANE
+        traffic_lanes = 0
+        if carriageway_width >= KEY_MIN_SINGLE_LANE:
+            traffic_lanes = 1
+            if carriageway_width >= KEY_MIN_DOUBLE_LANE:
+                traffic_lanes = 2
+                remaining = carriageway_width - KEY_MIN_DOUBLE_LANE
+                while remaining >= KEY_ADDITIONAL_LANE:
+                    traffic_lanes += 1
+                    remaining -= KEY_ADDITIONAL_LANE
 
-    if traffic_lanes == 0:
-        return False, f"Carriageway width {carriageway_width:.2f}m is insufficient for any lane (minimum: {KEY_MIN_SINGLE_LANE}m)"
+        if traffic_lanes == 0:
+            return False, f"Carriageway width {carriageway_width:.0f}mm is insufficient for any lane (minimum: 4250mm)"
 
-    return True, f"Carriageway width {carriageway_width:.2f}m supports {traffic_lanes} lanes"
+        return True, f"Carriageway width {carriageway_width:.0f}mm supports {traffic_lanes} lane(s)"
 
 
     def cl_104_3_6_footpath_width(footpath, footpath_width):
